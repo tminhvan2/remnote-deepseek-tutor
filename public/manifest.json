@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 1,
+  "id": "remnote_deepseek_tutor",
+  "name": "RemNote DeepSeek Tutor",
+  "author": "tminhvan2",
+  "repoUrl": "https://github.com/tminhvan2/remnote-deepseek-tutor",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 1
+  },
+  "theme": [],
+  "enableOnMobile": false,
+  "description": "An independent DeepSeek study tutor with document context, vocabulary practice and confirmed flashcards.",
+  "requestNative": false,
+  "requiredScopes": [
+    {
+      "type": "All",
+      "level": "ReadCreateModify"
+    }
+  ]
+}
