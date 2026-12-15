@@ -1,5 +1,5 @@
 import { SetRemType, type RNPlugin } from '@remnote/plugin-sdk';
-import { readContext } from './context';
+import { currentDocumentId, readContext } from './context';
 import { Context, DEFAULT_SETTINGS, Session, Settings, TutorBridge } from './types';
 
 export async function createConfirmedCards(
@@ -56,8 +56,7 @@ export async function createConfirmedCards(
 export function remnoteBridge(plugin: RNPlugin): TutorBridge {
   return {
     preview: false,
-    currentDocumentId: async () =>
-      plugin.window.getOpenPaneRemId(await plugin.window.getLastFocusedPane()),
+    currentDocumentId: async () => currentDocumentId(plugin),
     loadContext: async (limit, selection) => {
       const captured = await plugin.storage.getSession<Context>('tutor-captured-selection');
       if (captured) {

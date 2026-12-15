@@ -1,4 +1,4 @@
-# RemNote DeepSeek Tutor v1.0.1
+# RemNote DeepSeek Tutor v1.0.2
 
 Tutor độc lập sử dụng DeepSeek API, dành cho học từng phần tài liệu và luyện từ
 vựng **504 Absolutely Essential Words**. Không sử dụng RemNote AI credits, không
@@ -43,7 +43,11 @@ npm run dev -- --port 8081
 
 6. Trong RemNote: **Settings → Plugins → Build → Develop from localhost**. Nhập
    URL gốc vừa in, ví dụ `http://localhost:8081`, không thêm `/manifest.json`.
-7. Mở sidebar `deepseek_tutor`, hoặc gọi **Open DeepSeek Tutor** trong Omnibar.
+7. Từ bản 1.0.2, Tutor tự mở lần đầu kích hoạt trong mỗi phiên. Có thể bấm nút
+   **DeepSeek Tutor** ở sidebar hoặc gọi **Open DeepSeek Tutor** trong Omnibar.
+   Nếu right sidebar không mở, dùng **Open DeepSeek Tutor in pane** để mở trong
+   một pane. Nút sidebar có thể không được hỗ trợ ở mọi bản RemNote; lệnh Omnibar
+   vẫn được giữ. Đây là phiên bản plugin hiện tại, không phải tab AI Tutor của Remy.
    Bấm nút **Cài đặt**, nhập **Proxy URL** `http://127.0.0.1:8787` và sao chép
    `TUTOR_PROXY_TOKEN` từ `.env` vào **Proxy token**. Bấm **Lưu cài đặt**.
    Token proxy giữ trong session SDK; có thể phải nhập lại khi khởi động RemNote.
@@ -64,7 +68,7 @@ Lệnh build kiểm tra repo tồn tại, public và không phải template trư
 
 Nếu RemNote vẫn hiện tên “Plugin Template”, dừng dev server cũ bằng Ctrl+C,
 chạy lại `npm run dev`, kiểm tra đúng URL/cổng. Mở `/manifest.json` phải thấy
-`RemNote DeepSeek Tutor`, version `1.0.1`. Sau thay manifest, reload/cài lại
+`RemNote DeepSeek Tutor`, version `1.0.2`. Sau thay manifest, reload/cài lại
 development plugin để RemNote nhận ID và quyền mới.
 
 Nếu terminal báo `EADDRINUSE` khi dùng `--port`, cổng chỉ định đang bị chiếm;

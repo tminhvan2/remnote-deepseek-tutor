@@ -17,14 +17,30 @@ export function vocabulary(lines: SourceLine[]): string[] {
   ).slice(0, 60);
 }
 
+export async function currentDocumentId(plugin: RNPlugin): Promise<string | undefined> {
+  const lastPane = await plugin.window.getLastFocusedPane();
+  if (lastPane) {
+    const id = await plugin.window.getOpenPaneRemId(lastPane);
+    if (id) return id;
+  }
+  // A paired document may be open before either editor has received focus.
+  const focusedPane = await plugin.window.getFocusedPaneId();
+  if (focusedPane) {
+    const id = await plugin.window.getOpenPaneRemId(focusedPane);
+    if (id) return id;
+  }
+  const openDocuments = Array.from(new Set(await plugin.window.getOpenPaneRemIds()));
+  // Never guess which document to send when different documents are open.
+  return openDocuments.length === 1 ? openDocuments[0] : undefined;
+}
+
 export async function readContext(
   plugin: RNPlugin,
   limit: number,
   selection: boolean
 ): Promise<Context> {
   limit = Math.max(1000, Math.min(24000, limit));
-  const pane = await plugin.window.getLastFocusedPane();
-  const documentId = await plugin.window.getOpenPaneRemId(pane);
+  const documentId = await currentDocumentId(plugin);
   if (!documentId) throw new Error('Hãy mở document hoặc bài học trong RemNote trước.');
   const root = await plugin.rem.findOne(documentId);
   if (!root) throw new Error('Không đọc được tài liệu. Kiểm tra quyền truy cập plugin.');

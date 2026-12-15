@@ -1,5 +1,19 @@
 # Báo cáo kiểm thử — RemNote DeepSeek Tutor 1.0.0
 
+## Sửa luồng mở Tutor 1.0.2
+
+Thêm nút sidebar DeepSeek Tutor, tự mở right sidebar một lần trong mỗi phiên,
+bắt lỗi lệnh mở và thêm lệnh mở trong pane để chẩn đoán khi sidebar không có.
+SDK sandbox thật được khởi tạo trong browser thử nghiệm, chỉ giả lập host RPC:
+đã xác minh widget render không dùng preview, đăng ký nút/lệnh, tự mở sidebar,
+callback mở sidebar và callback fallback pane. Thêm fallback document cho URL
+paired mở cùng một tài liệu nhưng chưa pane nào có focus; không đoán context
+khi có nhiều tài liệu khác nhau. Tổng kiểm thử: 22 logic/proxy/release, 6 UI.
+
+Đây là xác minh trong môi trường thử nghiệm, chưa phải điều khiển tab RemNote
+của người dùng. CUA vẫn báo browser access host unavailable; Browser connector
+vẫn báo USER_NOT_LOGGED_IN trong lần kiểm tra này.
+
 ## Bản sửa đóng gói 1.0.1
 
 RemNote từ chối repoUrl của template dù SDK validator báo OK. Bản 1.0.1 đổi sang

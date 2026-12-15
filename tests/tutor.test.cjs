@@ -11,7 +11,7 @@ require.extensions['.ts'] = (module, file) =>
     }).code,
     file
   );
-const { readContext, vocabulary } = require('../src/tutor/context.ts');
+const { currentDocumentId, readContext, vocabulary } = require('../src/tutor/context.ts');
 const { DEFAULT_SETTINGS, newSession } = require('../src/tutor/types.ts');
 const {
   grade,
@@ -165,4 +165,26 @@ test('rejects insecure remote proxies before sending a token', async () => {
     ),
     /HTTPS/
   );
+});
+
+test('paired editors resolve their shared document before either pane receives focus', async () => {
+  const plugin = {
+    window: {
+      getLastFocusedPane: async () => undefined,
+      getFocusedPaneId: async () => undefined,
+      getOpenPaneRemIds: async () => ['doc-504', 'doc-504'],
+    },
+  };
+  assert.equal(await currentDocumentId(plugin), 'doc-504');
+});
+
+test('does not guess context when different documents are open without a focused pane', async () => {
+  const plugin = {
+    window: {
+      getLastFocusedPane: async () => undefined,
+      getFocusedPaneId: async () => undefined,
+      getOpenPaneRemIds: async () => ['doc-a', 'doc-b'],
+    },
+  };
+  assert.equal(await currentDocumentId(plugin), undefined);
 });
